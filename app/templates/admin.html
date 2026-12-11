@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSphere Admin Dashboard</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            color: #202938;
+        }
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        header h1 { margin: 0; font-size: 23px; }
+        header a { color: white; text-decoration: none; }
+        main { max-width: 1250px; margin: 30px auto; padding: 0 18px; }
+        .welcome { margin-bottom: 22px; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+        .stat, .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.05);
+        }
+        .stat p { color: #64748b; margin: 0 0 10px; }
+        .stat h2 { margin: 0; font-size: 28px; }
+        .panel { margin-bottom: 25px; overflow-x: auto; }
+        h2 { margin-top: 0; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+        th, td {
+            padding: 13px 10px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+            font-size: 14px;
+        }
+        th { background: #f8fafc; }
+        select, button {
+            padding: 9px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover { background: #1d4ed8; }
+        .message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+        .status { font-weight: bold; color: #1d4ed8; }
+        .empty { color: #64748b; padding: 15px 0; }
+        @media(max-width: 600px) {
+            header { padding: 18px; }
+            main { margin-top: 20px; }
+            .stat h2 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ShopSphere Admin</h1>
+    <div>
+        Welcome, {{ session.get('user_name') }}
+        &nbsp; | &nbsp;
+        <a href="{{ url_for('home') }}">Visit Store</a>
+        &nbsp; | &nbsp;
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</header>
+
+<main>
+    <div class="welcome">
+        <h2>Admin Dashboard</h2>
+        <p>Manage customers and monitor customer orders.</p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="stats">
+        <div class="stat">
+            <p>Total Customers / Users</p>
+            <h2>{{ total_users }}</h2>
+        </div>
+
+        <div class="stat">
+            <p>Total Orders</p>
+            <h2>{{ total_orders }}</h2>
+        </div>
+
+        <div class="stat">
+            <p>Delivered Order Sales</p>
+            <h2>₹{{ "%.2f"|format(total_sales) }}</h2>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Order Management</h2>
+
+        {% if orders %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>#{{ order.id }}</td>
+                    <td>{{ order.customer_name }}</td>
+                    <td>{{ order.email or 'N/A' }}</td>
+                    <td>{{ order.items }}</td>
+                    <td>₹{{ "%.2f"|format(order.total) }}</td>
+                    <td class="status">{{ order.status }}</td>
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('admin_update_order', order_id=order.id) }}">
+                            <select name="status" required>
+                                {% for step in order_steps %}
+                                <option value="{{ step }}"
+                                    {% if order.status == step %}selected{% endif %}>
+                                    {{ step }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                            <button type="submit">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p class="empty">No orders have been placed yet.</p>
+        {% endif %}
+    </section>
+
+    <section class="panel">
+        <h2>Registered Customers</h2>
+
+        {% if users %}
+        <table>
+            <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Account Type</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.role }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p class="empty">No registered users found.</p>
+        {% endif %}
+    </section>
+</main>
+
+</body>
+</html>

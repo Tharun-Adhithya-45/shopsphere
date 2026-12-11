@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | ShopSphere</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>ShopSphere</h1>
+</header>
+
+<main class="success-container">
+
+    <div class="success-card">
+        <h1>✓</h1>
+        <h2>Order Placed Successfully!</h2>
+
+        <p>Thank you for shopping with ShopSphere.</p>
+
+        <h3>Order ID: #{{ order.id }}</h3>
+
+        <p><strong>Customer:</strong> {{ order.customer_name }}</p>
+        <p><strong>Delivery Address:</strong> {{ order.address }}</p>
+        <p><strong>Phone:</strong> {{ order.phone }}</p>
+        <p><strong>Items:</strong> {{ order.items }}</p>
+
+        <h2>Total: ₹{{ order.total }}</h2>
+
+        <p><strong>Status:</strong> {{ order.status }}</p>
+
+        <a href="/">
+            <button>Continue Shopping</button>
+        </a>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 ShopSphere. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

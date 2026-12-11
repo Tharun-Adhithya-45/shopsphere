@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order | ShopSphere</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f4f6fa; color: #222; }
+        header { background: #172554; color: white; padding: 20px 7%; }
+        header a { color: white; text-decoration: none; }
+        main { max-width: 800px; margin: 35px auto; padding: 0 18px; }
+        .card { background: white; padding: 28px; border-radius: 14px; box-shadow: 0 3px 12px #00000010; }
+        .status { color: #15803d; font-weight: bold; }
+        .items { background: #f8fafc; padding: 16px; border-radius: 8px; overflow-wrap: anywhere; }
+        .total { font-size: 23px; color: #172554; font-weight: bold; }
+        .btn { display: inline-block; background: #172554; color: white; padding: 12px 20px; border-radius: 7px; text-decoration: none; }
+        .tracker { display: flex; justify-content: space-between; gap: 8px; margin: 35px 0; position: relative; }
+        .step { flex: 1; text-align: center; position: relative; z-index: 1; }
+        .circle { width: 38px; height: 38px; border-radius: 50%; background: #dbe1ea; color: #475569; display: flex; align-items: center; justify-content: center; margin: auto; font-weight: bold; }
+        .step.done .circle { background: #15803d; color: white; }
+        .step p { font-size: 13px; font-weight: bold; }
+        .line { height: 5px; background: #dbe1ea; flex: 1; margin-top: 17px; }
+        .line.done { background: #15803d; }
+        .tracker-wrap { display: flex; align-items: flex-start; }
+        @media (max-width: 500px) {
+            .tracker { gap: 2px; }
+            .circle { width: 30px; height: 30px; font-size: 12px; }
+            .step p { font-size: 10px; }
+            .line { margin-top: 13px; }
+            .card { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h2>ShopSphere</h2>
+    <a href="/">Home</a>
+</header>
+
+<main>
+    <div class="card">
+        <h1>Track Your Order</h1>
+        <h3>Order #{{ order['id'] }}</h3>
+        <p>Current status: <span class="status">{{ order['status'] }}</span></p>
+
+        <div class="tracker">
+            {% for step in order['tracking_steps'] %}
+                <div class="step {% if loop.index0 <= order['status_index'] %}done{% endif %}">
+                    <div class="circle">
+                        {% if loop.index0 <= order['status_index'] %}✓{% else %}{{ loop.index }}{% endif %}
+                    </div>
+                    <p>{{ step }}</p>
+                </div>
+                {% if not loop.last %}
+                    <div class="line {% if loop.index0 < order['status_index'] %}done{% endif %}"></div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <hr>
+        <h3>Delivery Information</h3>
+        <p><strong>Name:</strong> {{ order['customer_name'] }}</p>
+        <p><strong>Address:</strong> {{ order['address'] }}</p>
+        <p><strong>Phone:</strong> {{ order['phone'] }}</p>
+
+        <hr>
+        <h3>Ordered Products</h3>
+        <div class="items">{{ order['items'] }}</div>
+        <p class="total">Total: ₹{{ "%.2f"|format(order['total']) }}</p>
+        <p><strong>Order date:</strong> {{ order['created_at'] }}</p>
+
+        <a class="btn" href="{{ url_for('my_orders') }}">Back to My Orders</a>
+    </div>
+</main>
+</body>
+</html>

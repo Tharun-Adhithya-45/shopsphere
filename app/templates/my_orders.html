@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | ShopSphere</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f4f6fa; color: #222; }
+        header { background: #172554; color: white; padding: 20px 7%; display: flex; justify-content: space-between; flex-wrap: wrap; }
+        header a { color: white; text-decoration: none; margin-left: 15px; }
+        main { max-width: 1000px; margin: 35px auto; padding: 0 18px; }
+        .order { background: white; padding: 22px; margin: 18px 0; border-radius: 12px; box-shadow: 0 3px 12px #00000010; }
+        .top { display: flex; justify-content: space-between; flex-wrap: wrap; }
+        .status { color: #15803d; font-weight: bold; }
+        .total { font-size: 20px; font-weight: bold; color: #172554; }
+        .btn { display: inline-block; background: #172554; color: white; padding: 11px 18px; border-radius: 7px; text-decoration: none; }
+        .empty { background: white; padding: 35px; text-align: center; border-radius: 12px; }
+    </style>
+</head>
+<body>
+<header>
+    <h2>ShopSphere</h2>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/account">My Account</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<main>
+    <h1>My Orders</h1>
+    <p>Welcome, {{ user_name }}. Track your purchases here.</p>
+
+    {% if orders %}
+        {% for order in orders %}
+        <section class="order">
+            <div class="top">
+                <h3>Order #{{ order['id'] }}</h3>
+                <span class="status">{{ order['status'] }}</span>
+            </div>
+            <p><strong>Order date:</strong> {{ order['created_at'] }}</p>
+            <p><strong>Products:</strong> {{ order['items'] }}</p>
+            <p class="total">Total: ₹{{ "%.2f"|format(order['total']) }}</p>
+            <a class="btn" href="{{ url_for('order_details', order_id=order['id']) }}">Track Order</a>
+        </section>
+        {% endfor %}
+    {% else %}
+        <div class="empty">
+            <h2>No orders yet</h2>
+            <p>Your purchases will appear here.</p>
+            <a class="btn" href="/">Start Shopping</a>
+        </div>
+    {% endif %}
+</main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} | ShopSphere</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>ShopSphere</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/cart">Cart</a>
+            <a href="/account">My Account</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="product-detail">
+            <div class="detail-image">
+                <img src="{{ url_for('static', filename='images/' + product.image) }}"
+                     alt="{{ product.name }}">
+            </div>
+
+            <div class="detail-info">
+                <h2>{{ product.name }}</h2>
+                <p class="detail-category">{{ product.category }}</p>
+                <h2 class="detail-price">₹{{ product.price }}</h2>
+                <p>{{ product.description }}</p>
+
+                <a href="{{ url_for('add_to_cart', product_id=product.id) }}">
+                    <button>Add to Cart</button>
+                </a>
+
+                <a href="/">
+                    <button>Back to Shopping</button>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 ShopSphere. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

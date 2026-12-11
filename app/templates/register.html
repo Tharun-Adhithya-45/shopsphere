@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | ShopSphere</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>ShopSphere</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="product-card">
+            <h2>Create Your Account</h2>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+                <input type="text" name="name"
+                       placeholder="Full Name" required>
+
+                <input type="email" name="email"
+                       placeholder="Email Address" required>
+
+                <input type="password" name="password"
+                       placeholder="Password (minimum 8 characters)"
+                       minlength="8" required>
+
+                <button type="submit">Register</button>
+            </form>
+
+            <p>Already have an account?
+                <a href="/login">Login</a>
+            </p>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 ShopSphere. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

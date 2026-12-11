@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | ShopSphere</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>ShopSphere</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/cart">Cart</a>
+        <a href="/account">My Account</a>
+    </nav>
+</header>
+
+<main>
+    <h2>Checkout</h2>
+
+    <div class="checkout-container">
+
+        <section class="checkout-form">
+            <h3>Delivery Details</h3>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+                <label>Full Name</label>
+                <input type="text" name="customer_name"
+                       value="{{ user_name }}" required>
+
+                <label>Phone Number</label>
+                <input type="tel" name="phone"
+                       pattern="[0-9]{10}" maxlength="10"
+                       placeholder="10-digit mobile number" required>
+
+                <label>Delivery Address</label>
+                <textarea name="address" rows="5"
+                          placeholder="Enter your complete address"
+                          required></textarea>
+
+                <button type="submit">Place Order</button>
+            </form>
+        </section>
+
+        <section class="order-summary">
+            <h3>Order Summary</h3>
+
+            {% for item in cart_items %}
+                <div class="summary-item">
+                    <span>{{ item.name }}</span>
+                    <strong>₹{{ item.price }}</strong>
+                </div>
+            {% endfor %}
+
+            <hr>
+            <h3>Total: ₹{{ total }}</h3>
+        </section>
+
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 ShopSphere. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
